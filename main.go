@@ -24,19 +24,19 @@ func main() {
 	fmt.Print("Введите целевую валюту (USD, EUR, RUB, JPY): ")
 	fmt.Scanln(&secondValue)
 
-	couseFirstValue, haveFirst := course[firstValue]
-	courseSecondValue, haveSecond := course[secondValue]
+	rateFirstValue, haveFirst := course[firstValue]
+	rateSecondValue, haveSecond := course[secondValue]
 
 	if !haveFirst || !haveSecond {
 		fmt.Println("Неизвестная валюта!")
 		return
 	}
 
-	DollarSum := sum / couseFirstValue
-	result := DollarSum * courseSecondValue
+	dollarRate := sum / rateFirstValue
+	result := dollarRate * rateSecondValue
 
 	fmt.Printf("\nРезультат: %.2f %s = %.2f %s\n",
 		sum, firstValue, result, secondValue)
 	fmt.Printf("Курс: 1 %s = %.4f %s\n",
-		firstValue, courseSecondValue/couseFirstValue, secondValue)
+		firstValue, rateSecondValue/rateFirstValue, secondValue)
 }
